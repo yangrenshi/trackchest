@@ -4,6 +4,9 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { ArrowLeft } from "lucide-react";
 
+// ISR: 每小时后台自动重新验证与静态再生成
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "How to Check Chests Opened in Fortnite",
   description: "Learn how to check how many chests you opened in Fortnite. Step-by-step tutorial on viewing milestone quests, match accolades, and live companion tracking.",

@@ -130,7 +130,9 @@ export default function RootLayout({
           />
         )}
 
-        {/* PVUV.ai 流量统计（内置 Bot 识别与清洗） */}
+        {/* PVUV.ai 流量统计与 Milestones 转化埋点 */}
+        <link rel="preconnect" href="https://www.pvuv.ai" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://in.pvuv.ai" />
         <Script
           id="pvuv-init"
           strategy="afterInteractive"
@@ -143,6 +145,13 @@ export default function RootLayout({
           data-site={process.env.NEXT_PUBLIC_PVUV_SITE_ID || "ptg9njdN"}
           data-api="https://in.pvuv.ai"
           strategy="afterInteractive"
+        />
+        <Script
+          id="pvuv-milestones"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){if(window.__pvuvMs)return;window.__pvuvMs=1;var track=function(n,p){if(typeof window.pvuv==='function')window.pvuv('event',n,p);};document.addEventListener('click',function(e){var el=e.target&&e.target.closest?e.target.closest('a,button'):null;if(!el)return;var tag=el.tagName,href=el.getAttribute('href')||'',txt=(el.innerText||'').trim().slice(0,50).toLowerCase(),page=location.pathname;if(tag==='A'&&/^https?:\\/\\//i.test(href)&&href.indexOf(location.hostname)===-1){track('outbound_click',{target:href,page:page});return;}if(/pricing|upgrade|checkout|subscribe|pro\\b/i.test(href+' '+txt)){track('checkout_intent',{label:txt,page:page});return;}if(/sign\\s*in|log\\s*in|google/i.test(txt)){track('auth_intent',{label:txt,page:page});return;}if(tag==='BUTTON'&&/\\+|add|track|chest|reset|export|calculate|save/i.test(txt)){track('tracker_interact',{label:txt,page:page});}},{passive:true});document.addEventListener('submit',function(){track('form_submit',{page:location.pathname});},{passive:true});var s75=0;window.addEventListener('scroll',function(){if(s75)return;var h=document.documentElement;if((window.scrollY+window.innerHeight)/Math.max(h.scrollHeight,1)>=0.75){s75=1;track('scroll_75',{page:location.pathname});}},{passive:true});})();`,
+          }}
         />
       </head>
       <body className="antialiased bg-[#121212] text-white selection:bg-[#ffc93c] selection:text-black flex flex-col min-h-screen">

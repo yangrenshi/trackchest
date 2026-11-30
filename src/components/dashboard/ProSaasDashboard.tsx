@@ -146,7 +146,7 @@ export function ProSaasDashboard() {
         <div className="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-3">
           <div className="flex items-center gap-3">
             {user.avatar ? (
-              <img src={user.avatar} alt={user.name} className="w-9 h-9 rounded-full object-cover border" />
+              <img src={user.avatar} alt={user.name} width={36} height={36} decoding="async" className="w-9 h-9 rounded-full object-cover border" />
             ) : (
               <div className="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold">
                 {user.name.charAt(0)}

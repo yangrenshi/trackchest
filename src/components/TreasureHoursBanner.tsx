@@ -5,6 +5,7 @@ import { Flame, Clock, Radio } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getTreasureBannerState, TreasureBannerState } from "@/config/treasureHours";
+import { resolveEffectiveDate } from "@/config/season";
 
 export function TreasureHoursBanner() {
   const pathname = usePathname();
@@ -15,25 +16,11 @@ export function TreasureHoursBanner() {
 
   useEffect(() => {
     const update = () => {
-      let current = new Date();
-      try {
-        if (typeof window !== "undefined") {
-          const params = new URLSearchParams(window.location.search);
-          const mock = params.get("date") || params.get("mock_date") || params.get("now");
-          if (mock) {
-            // YYYY-MM-DD 补全 EST 正午 T12:00:00-05:00 确保 America/New_York 时区转换 100% 准确
-            current = /^\d{4}-\d{2}-\d{2}$/.test(mock) ? new Date(`${mock}T12:00:00-05:00`) : new Date(mock);
-          } else if ((window as unknown as { __MOCK_TIME__?: string }).__MOCK_TIME__) {
-            const rawMock = (window as unknown as { __MOCK_TIME__: string }).__MOCK_TIME__;
-            current = /^\d{4}-\d{2}-\d{2}$/.test(rawMock) ? new Date(`${rawMock}T12:00:00-05:00`) : new Date(rawMock);
-          }
-        }
-      } catch {}
-      setBanner(getTreasureBannerState(current));
+      setBanner(getTreasureBannerState(resolveEffectiveDate()));
     };
 
     update();
-    // 10 秒心跳自检时钟，本地或 UTC 跨过零点时零延迟自动流转
+    // 10 秒心跳自检时钟，美东跨过零点时零延迟自动流转
     const timer = setInterval(update, 10000);
     return () => clearInterval(timer);
   }, []);

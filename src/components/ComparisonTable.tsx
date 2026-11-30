@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { SEASON_CONFIG } from "@/config/season";
+import { SeasonCopyText } from "@/components/SeasonCopyText";
 
 export function ComparisonTable() {
   const namedLocations = [
@@ -92,7 +93,7 @@ export function ComparisonTable() {
           Fortnite Chest Tracker: Chest Types &amp; Spawn Odds
         </h2>
         <p className="text-sm text-[#9a9a9a] mt-1">
-          Spawn frequencies, guaranteed loot tiers, and optimal POI locations across {SEASON_CONFIG.name} ({SEASON_CONFIG.seasonLiveText}).
+          Spawn frequencies, guaranteed loot tiers, and optimal POI locations across {SEASON_CONFIG.name} (<SeasonCopyText field="seasonLiveText" />).
         </p>
       </div>
 

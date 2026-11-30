@@ -171,9 +171,9 @@ export default function PirateTokenOddsPage() {
             </p>
           </div>
           <div className="p-4 rounded-xl bg-[#1d1d1d] border border-[#2e2e2e] space-y-1.5">
-            <h3 className="font-semibold text-white">Ultra-Rare Golden Skin (1 in 1.56M)</h3>
+            <h3 className="font-semibold text-white">Ultra-Rare Solid Gold Skin Variants</h3>
             <p className="text-[#9a9a9a] text-[11px] leading-relaxed">
-              The season-exclusive Golden Skin variant drops at roughly 1 per 1,562,500 chests based on community drop tables. It remains unconfirmed how many accounts will unlock it organically before the season ends on Dec 4, making it one of the rarest cosmetic drops in Fortnite history.
+              Season-exclusive Solid Gold skin variants have widely reported ultra-rare chest drop odds according to community-tracked data (while Gilded Charlotte-Sensei is granted to Battle Pass holders rather than rolled in chests). It remains unconfirmed how many accounts will unlock the chest-drop variants organically before the season ends on Dec 4, making them among the rarest cosmetic drops in Fortnite history.
             </p>
           </div>
         </div>
@@ -316,7 +316,7 @@ export default function PirateTokenOddsPage() {
           <div className="p-4 rounded-xl bg-[#1d1d1d] border border-[#2e2e2e] space-y-2">
             <h3 className="font-bold text-white">Permanent Account Cosmetic Retention</h3>
             <p className="text-[#9a9a9a] leading-relaxed text-[11px]">
-              While the tokens themselves are ephemeral, all cosmetic rewards redeemed through the Pirate Shop—including the ultra-rare 1 in 1.56M Golden Skin variant unlocked before the season ends on Dec 4, weapon wraps, and lobby tracks—are bound permanently to your Epic Games Locker. Because this mini-season is non-recurring, items earned will likely stand among the rarest legacy cosmetics in Fortnite history.
+              While the tokens themselves are ephemeral, all cosmetic rewards redeemed through the Pirate Shop—including ultra-rare golden skin variants unlocked before the season ends on Dec 4 (alongside widely reported chest-drop Solid Gold variants), weapon wraps, and lobby tracks—are bound permanently to your Epic Games Locker. Because this mini-season is non-recurring, items earned will likely stand among the rarest legacy cosmetics in Fortnite history.
             </p>
           </div>
         </div>

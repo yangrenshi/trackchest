@@ -69,7 +69,7 @@ export function ComparisonTable() {
       type: "Pirate Token (Shop Access)",
       rarity: "Special",
       spawnRate: "1 in 137,500 (community-tracked)",
-      guaranteedLoot: "Shop unlock, Golden skin lottery (1 in 1.56M), Mythic loot",
+      guaranteedLoot: "Shop unlock, rare Solid Gold skin drops (widely reported), Mythic loot",
       bestLocations: "Any standard, rare, sprite, or vault container — not Pirate Crates",
       badgeClass: "rarity-legendary",
       link: "/pirate-token-odds",

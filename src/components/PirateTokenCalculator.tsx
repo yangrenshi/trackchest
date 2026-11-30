@@ -59,13 +59,13 @@ export function PirateTokenCalculator() {
 
           <div className="p-4 rounded-xl bg-[#242424] border border-[#2e2e2e] space-y-1">
             <span className="text-[11px] text-[#9a9a9a] uppercase font-semibold">
-              Exclusive Golden Skin Drop
+              Solid Gold Skin Variants
             </span>
-            <div className="text-2xl font-black font-mono text-[#ffd510] tnum">
-              1 in 1,562,500
+            <div className="text-2xl font-black font-mono text-[#ffd510]">
+              Ultra-Rare Drop
             </div>
             <p className="text-[11px] text-[#888]">
-              Ultra-rare seasonal cosmetic reward.
+              Widely reported chest drop; Gilded Charlotte-Sensei comes with Battle Pass.
             </p>
           </div>
         </div>

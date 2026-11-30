@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { getSeasonPhaseCopy, resolveEffectiveDate, type SeasonPhaseCopy } from "@/config/season";
 
 interface SeasonCopyTextProps {
-  field: keyof Pick<SeasonPhaseCopy, "seasonLiveText" | "chestTypesRunningText">;
+  field: keyof Pick<SeasonPhaseCopy, "seasonLiveText" | "chestTypesActiveText" | "chestTypesRunningText">;
 }
 
 export function SeasonCopyText({ field }: SeasonCopyTextProps) {

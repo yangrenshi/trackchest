@@ -163,6 +163,7 @@ export function resolveEffectiveDate(): Date {
 export interface SeasonPhaseCopy {
   isEnded: boolean;
   seasonLiveText: string;
+  chestTypesActiveText: string;
   chestTypesRunningText: string;
 }
 
@@ -174,6 +175,7 @@ export function getSeasonPhaseCopy(date: Date = new Date()): SeasonPhaseCopy {
   return {
     isEnded,
     seasonLiveText: isEnded ? SEASON_CONFIG.seasonEndedLiveText : SEASON_CONFIG.seasonLiveText,
+    chestTypesActiveText: isEnded ? "featured" : "currently active",
     chestTypesRunningText: isEnded ? SEASON_CONFIG.chestTypesEndedRunningText : SEASON_CONFIG.chestTypesRunningText,
   };
 }

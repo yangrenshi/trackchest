@@ -165,6 +165,8 @@ export interface SeasonPhaseCopy {
   seasonLiveText: string;
   chestTypesActiveText: string;
   chestTypesRunningText: string;
+  chestTypesOgDescription: string;
+  chestTypesSchemaDescription: string;
 }
 
 /**
@@ -177,5 +179,11 @@ export function getSeasonPhaseCopy(date: Date = new Date()): SeasonPhaseCopy {
     seasonLiveText: isEnded ? SEASON_CONFIG.seasonEndedLiveText : SEASON_CONFIG.seasonLiveText,
     chestTypesActiveText: isEnded ? "featured" : "currently active",
     chestTypesRunningText: isEnded ? SEASON_CONFIG.chestTypesEndedRunningText : SEASON_CONFIG.chestTypesRunningText,
+    chestTypesOgDescription: isEnded
+      ? `Detailed tactical breakdown of all 6 container variants featured in Fortnite ${SEASON_CONFIG.chapter}.`
+      : `Detailed tactical breakdown of all 6 container variants active in Fortnite ${SEASON_CONFIG.chapter}.`,
+    chestTypesSchemaDescription: isEnded
+      ? `Comprehensive guide to all container variants featured in Fortnite ${SEASON_CONFIG.name}.`
+      : `Comprehensive guide to all active container variants in Fortnite ${SEASON_CONFIG.name}.`,
   };
 }

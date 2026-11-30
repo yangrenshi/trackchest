@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
-import { SEASON_CONFIG } from "@/config/season";
+import { SEASON_CONFIG, getSeasonPhaseCopy } from "@/config/season";
 import { DETAILED_CHEST_TYPES } from "@/config/chestTypes";
 import { TreasureHoursBanner } from "@/components/TreasureHoursBanner";
 import { SeasonCopyText } from "@/components/SeasonCopyText";
@@ -11,41 +11,45 @@ import { ArrowLeft, MapPin, Eye, Compass, AlertCircle, PackageCheck, ArrowRight 
 // ISR: 每小时后台自动重新验证与静态再生成
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Fortnite Chest Types — Chapter 7 Spawns",
-  description: "Chapter 7 chest guide: spawn locations, visual cues and routing for Standard, Rare, Sprite and Vault chests, plus Pirate Crates and Safes.",
-  alternates: {
-    canonical: `${siteConfig.url}/chest-types`,
-  },
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  const { chestTypesOgDescription } = getSeasonPhaseCopy();
+  return {
     title: "Fortnite Chest Types — Chapter 7 Spawns",
-    description: "Detailed tactical breakdown of all 6 container variants active in Fortnite Chapter 7.",
-    url: `${siteConfig.url}/chest-types`,
-    siteName: siteConfig.name,
-    type: "article",
-    images: [
-      {
-        url: `${siteConfig.url}/opengraph-image`,
-        width: 1200,
-        height: 630,
-        alt: "Fortnite Chest Types Encyclopedia — TrackChest",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Fortnite Chest Types — Chapter 7 Spawns",
-    description: "Learn tactical spawn details across all Fortnite Chapter 7 chest rarities.",
-    images: [`${siteConfig.url}/opengraph-image`],
-  },
-};
+    description: "Chapter 7 chest guide: spawn locations, visual cues and routing for Standard, Rare, Sprite and Vault chests, plus Pirate Crates and Safes.",
+    alternates: {
+      canonical: `${siteConfig.url}/chest-types`,
+    },
+    openGraph: {
+      title: "Fortnite Chest Types — Chapter 7 Spawns",
+      description: chestTypesOgDescription,
+      url: `${siteConfig.url}/chest-types`,
+      siteName: siteConfig.name,
+      type: "article",
+      images: [
+        {
+          url: `${siteConfig.url}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: "Fortnite Chest Types Encyclopedia — TrackChest",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Fortnite Chest Types — Chapter 7 Spawns",
+      description: "Learn tactical spawn details across all Fortnite Chapter 7 chest rarities.",
+      images: [`${siteConfig.url}/opengraph-image`],
+    },
+  };
+}
 
 export default function ChestTypesPage() {
+  const { chestTypesSchemaDescription } = getSeasonPhaseCopy();
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: `Fortnite Chest Types & Rarities Encyclopedia (${SEASON_CONFIG.chapter})`,
-    description: `Comprehensive guide to all active container variants in Fortnite ${SEASON_CONFIG.name}.`,
+    description: chestTypesSchemaDescription,
     itemListElement: DETAILED_CHEST_TYPES.map((chest, index) => ({
       "@type": "ListItem",
       position: index + 1,

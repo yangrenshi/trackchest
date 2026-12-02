@@ -178,7 +178,9 @@ export function getSeasonPhaseCopy(date: Date = new Date()): SeasonPhaseCopy {
   const isEnded = getEasternDateString(date) >= SEASON_CONFIG.seasonEndedDate;
   return {
     isEnded,
-    seasonLiveText: isEnded ? SEASON_CONFIG.seasonEndedLiveText : SEASON_CONFIG.seasonLiveText,
+    seasonLiveText: isEnded
+      ? `${SEASON_CONFIG.seasonEndedLiveText} · ${SEASON_CONFIG.nextChapter} starts ${SEASON_CONFIG.nextSeasonDate}`
+      : SEASON_CONFIG.seasonLiveText,
     chestTypesActiveText: isEnded ? "featured" : "currently active",
     chestTypesRunningText: isEnded ? SEASON_CONFIG.chestTypesEndedRunningText : SEASON_CONFIG.chestTypesRunningText,
     chestTypesOgDescription: isEnded

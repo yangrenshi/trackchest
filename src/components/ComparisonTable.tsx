@@ -1,10 +1,10 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import { SEASON_CONFIG } from "@/config/season";
-import { SeasonCopyText } from "@/components/SeasonCopyText";
+import { SEASON_CONFIG, getSeasonPhaseCopy } from "@/config/season";
 
 export function ComparisonTable() {
+  const { seasonLiveText } = getSeasonPhaseCopy();
   const namedLocations = [
     {
       name: "Plunder Port",
@@ -93,7 +93,7 @@ export function ComparisonTable() {
           Fortnite Chest Tracker: Chest Types &amp; Spawn Odds
         </h2>
         <p className="text-sm text-[#9a9a9a] mt-1">
-          Spawn frequencies, guaranteed loot tiers, and optimal POI locations across {SEASON_CONFIG.name} (<SeasonCopyText field="seasonLiveText" />).
+          Spawn frequencies, guaranteed loot tiers, and optimal POI locations across {SEASON_CONFIG.name} ({seasonLiveText}).
         </p>
       </div>
 

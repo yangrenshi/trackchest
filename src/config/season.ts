@@ -28,7 +28,8 @@ export interface SeasonConfig {
   endDateShort: string; // e.g., "December 4"
   endDate: string; // e.g., "December 4, 2026"
   endMaintenanceDate: string; // e.g., "December 4–5, 2026"
-  nextChapter: string; // e.g., "Chapter 8"
+  nextChapter: string; // e.g., "Fortnite Infinite Season 1"
+  nextSeasonDate: string; // e.g., "Dec 5, 2026"
   lastUpdated: string; // e.g., "Nov 17, 2026"
   wave3ActiveBannerText: string; // e.g., "Wave 3 active — 2x Treasure Hours"
   postWave3BannerText: string; // e.g., "Wave 3 ended — Treasure Hours complete"
@@ -54,7 +55,8 @@ export const SEASON_CONFIG: SeasonConfig = {
   endDateShort: "December 4",
   endDate: "December 4, 2026",
   endMaintenanceDate: "December 4, 2026",
-  nextChapter: "Chapter 8",
+  nextChapter: "Fortnite Infinite Season 1",
+  nextSeasonDate: "Dec 5, 2026",
   lastUpdated: "Nov 30, 2026",
   wave3ActiveBannerText: "Wave 3 active — 2x Treasure Hours",
   postWave3BannerText: "Wave 3 ended — Treasure Hours complete",
@@ -101,7 +103,7 @@ export const SEASON_CONFIG: SeasonConfig = {
       fullDateStr: "Saturday, November 28, 2026",
       startDate: "2026-11-28",
       endDate: "2026-11-28",
-      nextInfo: "Season Finale",
+      nextInfo: "Fortnite Infinite Season 1 (Dec 5, 2026)",
       multiplier: 2.0,
       multiplierText: "2.0x drops",
       oddsText: "1 in 68,750",

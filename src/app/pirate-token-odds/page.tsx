@@ -67,42 +67,42 @@ export default function PirateTokenOddsPage() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "Does opening chests in Creative mode or Team Rumble count toward Pirate Token odds?",
+        name: "Does opening chests in Creative mode or Team Rumble count toward token odds?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "No. Pirate Tokens strictly drop in core Battle Royale, Zero Build, and competitive ranked modes. Containers opened in custom Creative maps, Team Rumble, or Party Royale do not roll on the 1 in 137,500 loot table.",
+          text: "No. Pirate Tokens strictly drop in core Battle Royale, Zero Build, and ranked matchmaking. Custom Creative maps, private islands, and Team Rumble respawn modes do not utilize the 1 in 137,500 loot drop table.",
         },
       },
       {
         "@type": "Question",
-        name: "Is there bad luck protection or a guaranteed pity timer for Pirate Tokens?",
+        name: "Is there bad luck protection or a guaranteed pity timer in Fortnite?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "No. Community tracking and drop calculations confirm that every eligible container open is an independent Bernoulli trial. There is zero cumulative bad luck protection or pity counter—opening 137,500 chests gives roughly a 63.2% statistical chance, never a 100% guarantee.",
+          text: "No. Community tracking confirms that every container open is an independent Bernoulli event. There is no cumulative pity counter. Searching 137,500 chests gives roughly a 63.2% mathematical chance, never a 100% guarantee.",
         },
       },
       {
         "@type": "Question",
-        name: "Can squad teammates trade or share a Pirate Token once found?",
+        name: "Can teammates share or ping a Pirate Token once it drops?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Pirate Tokens drop as physical in-game items that can be pinged and picked up by any squad member before the match concludes. Once collected into your inventory, accessing the secret pirate shop unlocks purchases for that specific match session.",
+          text: "Yes. The token spawns as physical in-game loot that can be marked with danger/item pings. Any teammate can pick it up and carry it to access the hidden pirate vendor during that match.",
         },
       },
       {
         "@type": "Question",
-        name: `Does buying the ${SEASON_CONFIG.chapter} Battle Pass boost your base Pirate Token odds?`,
+        name: `Does purchasing the ${SEASON_CONFIG.chapter} Battle Pass boost your drop probability?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: "No. The baseline 1 in 137,500 drop probability is identical for all players regardless of Battle Pass ownership, account level, or cosmetic loadout. The only boost observed by the community occurs during designated Treasure Hours events.",
+          text: "No. The baseline 1 in 137,500 drop rate is identical across all accounts. The only way the community has observed to increase your drop odds is logging in during the scheduled weekend Treasure Hours events.",
         },
       },
       {
         "@type": "Question",
-        name: `What happens to unspent Pirate Tokens when ${SEASON_CONFIG.chapter} ends on ${SEASON_CONFIG.endDateShort}?`,
+        name: "What is the fastest looting route to maximize Pirate Token odds?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: `All unspent Pirate Tokens expire immediately when servers shut down for season maintenance on ${SEASON_CONFIG.endMaintenanceDate}. Tokens do not convert to V-Bucks or carry forward into the next season, though redeemed cosmetics remain permanent.`,
+          text: "Land at high-density coastal POIs (like Plunder Port or Busy Bay) where dense building clusters put many wooden chests within a short rotation. Use our companion counter to record your tally as you loot before rotating along coastline nodes.",
         },
       },
     ],

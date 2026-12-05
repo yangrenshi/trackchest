@@ -3,9 +3,10 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Calculator, Zap, Clock, ShieldCheck, ArrowRight, Sparkles } from "lucide-react";
-import { SEASON_CONFIG } from "@/config/season";
+import { SEASON_CONFIG, getSeasonPhaseCopy } from "@/config/season";
 
 export function PirateTokenCalculator() {
+  const { oddsSourceNote } = getSeasonPhaseCopy();
   const [multiplier, setMultiplier] = useState<1 | 1.5 | 2>(1);
   const [userChests, setUserChests] = useState<number>(100);
 
@@ -71,7 +72,7 @@ export function PirateTokenCalculator() {
         </div>
 
         <p className="text-[11px] text-[#777] leading-relaxed">
-          * Source: Community-tracked drop data (updated {SEASON_CONFIG.lastUpdated}). Season active {SEASON_CONFIG.shortDateRange}.
+          {oddsSourceNote}
         </p>
       </div>
 

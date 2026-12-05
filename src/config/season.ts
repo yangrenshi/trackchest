@@ -26,6 +26,8 @@ export interface SeasonConfig {
   shortDateRange: string; // e.g., "Nov 1 – Dec 4, 2026"
   fullDateRange: string; // e.g., "November 1 to December 4–5, 2026"
   endDateShort: string; // e.g., "December 4"
+  endDateCompact: string; // e.g., "Dec 4, 2026"
+  endDateCompactShort: string; // e.g., "Dec 4"
   endDate: string; // e.g., "December 4, 2026"
   endMaintenanceDate: string; // e.g., "December 4–5, 2026"
   nextChapter: string; // e.g., "Fortnite Infinite Season 1"
@@ -53,6 +55,8 @@ export const SEASON_CONFIG: SeasonConfig = {
   shortDateRange: "Nov 1 – Dec 4, 2026",
   fullDateRange: "November 1 to December 4, 2026",
   endDateShort: "December 4",
+  endDateCompact: "Dec 4, 2026",
+  endDateCompactShort: "Dec 4",
   endDate: "December 4, 2026",
   endMaintenanceDate: "December 4, 2026",
   nextChapter: "Fortnite Infinite Season 1",
@@ -169,6 +173,10 @@ export interface SeasonPhaseCopy {
   chestTypesRunningText: string;
   chestTypesOgDescription: string;
   chestTypesSchemaDescription: string;
+  oddsSubtitle: string;
+  oddsSourceNote: string;
+  oddsConcludesHeading: string;
+  beforeSeasonEndsPhrase: string;
 }
 
 /**
@@ -189,5 +197,17 @@ export function getSeasonPhaseCopy(date: Date = new Date()): SeasonPhaseCopy {
     chestTypesSchemaDescription: isEnded
       ? `Comprehensive guide to all container variants featured in Fortnite ${SEASON_CONFIG.name}.`
       : `Comprehensive guide to all active container variants in Fortnite ${SEASON_CONFIG.name}.`,
+    oddsSubtitle: isEnded
+      ? `Community-Tracked Odds • ${SEASON_CONFIG.name} (ended ${SEASON_CONFIG.endDateCompact})`
+      : `Community-Tracked Odds • ${SEASON_CONFIG.name}`,
+    oddsSourceNote: isEnded
+      ? `* Source: Community-tracked drop data (updated ${SEASON_CONFIG.nextSeasonDate}). Season ran ${SEASON_CONFIG.shortDateRange}.`
+      : `* Source: Community-tracked drop data (updated ${SEASON_CONFIG.lastUpdated}). Season active ${SEASON_CONFIG.shortDateRange}.`,
+    oddsConcludesHeading: isEnded
+      ? `What Happened to Pirate Tokens When ${SEASON_CONFIG.chapter} Concluded on ${SEASON_CONFIG.endDateShort}`
+      : `What Happens to Pirate Tokens When ${SEASON_CONFIG.chapter} Concludes on ${SEASON_CONFIG.endDateShort}`,
+    beforeSeasonEndsPhrase: isEnded
+      ? `before the season ended on ${SEASON_CONFIG.endDateCompactShort}`
+      : `before the season ends on ${SEASON_CONFIG.endDateCompactShort}`,
   };
 }

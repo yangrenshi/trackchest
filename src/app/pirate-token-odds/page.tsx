@@ -176,7 +176,7 @@ export default function PirateTokenOddsPage() {
           <div className="p-4 rounded-xl bg-[#1d1d1d] border border-[#2e2e2e] space-y-1.5">
             <h3 className="font-semibold text-white">Ultra-Rare Solid Gold Skin Variants</h3>
             <p className="text-[#9a9a9a] text-[11px] leading-relaxed">
-              Season-exclusive Solid Gold skin variants have widely reported ultra-rare chest drop odds according to community-tracked data (while Gilded Charlotte-Sensei is granted to Battle Pass holders rather than rolled in chests). It remains unconfirmed how many accounts will unlock the chest-drop variants organically {beforeSeasonEndsPhrase}, making them among the rarest cosmetic drops in Fortnite history.
+              Season-exclusive Solid Gold skin variants have widely reported ultra-rare chest drop odds according to community-tracked data (while Gilded Charlotte-Sensei is granted to Battle Pass holders rather than rolled in chests). It remains unconfirmed how many accounts {isEnded ? "unlocked" : "will unlock"} the chest-drop variants organically {beforeSeasonEndsPhrase}, making them among the rarest cosmetic drops in Fortnite history.
             </p>
           </div>
         </div>
@@ -305,14 +305,16 @@ export default function PirateTokenOddsPage() {
           </h2>
         </div>
         <p className="text-xs text-[#9a9a9a] leading-relaxed">
-          The {SEASON_CONFIG.name} mini-season operates on an expedited schedule running from {SEASON_CONFIG.fullDateRange}. Because Pirate Tokens are tied directly to seasonal event mechanics, players must adhere to specific end-of-season rules:
+          The {SEASON_CONFIG.name} mini-season {isEnded ? "ran on an expedited schedule from" : "operates on an expedited schedule running from"} {SEASON_CONFIG.fullDateRange}. Because Pirate Tokens are tied directly to seasonal event mechanics, players must adhere to specific end-of-season rules:
         </p>
 
         <div className="space-y-3 text-xs">
           <div className="p-4 rounded-xl bg-[#1d1d1d] border border-[#2e2e2e] space-y-2">
             <h3 className="font-bold text-white">Expiration Without Carry-Over</h3>
             <p className="text-[#9a9a9a] leading-relaxed text-[11px]">
-              Any unspent Pirate Tokens will expire permanently when the season ends on Dec 4. Tokens do not roll over into your inventory for future seasons, nor will they convert into V-Bucks or Battle Pass stars. If you secure a token during a match, ensure you utilize it immediately at the secret shop rather than postponing your redemption.
+              {isEnded
+                ? `Any unspent Pirate Tokens expired permanently when the season ended on ${SEASON_CONFIG.endDateCompactShort}. Tokens do not roll over into your inventory for future seasons, nor will they convert into V-Bucks or Battle Pass stars. If you secured a token during a match, it had to be used at the secret shop in that same match rather than kept for later.`
+                : `Any unspent Pirate Tokens will expire permanently when the season ends on ${SEASON_CONFIG.endDateCompactShort}. Tokens do not roll over into your inventory for future seasons, nor will they convert into V-Bucks or Battle Pass stars. If you secure a token during a match, ensure you utilize it immediately at the secret shop rather than postponing your redemption.`}
             </p>
           </div>
 

@@ -61,51 +61,40 @@ export default function PirateTokenOddsPage() {
     },
   };
 
+  const oddsFaqs = [
+    {
+      question: "Does opening chests in Creative mode or Team Rumble count toward token odds?",
+      answer: "No. Pirate Tokens strictly drop in core Battle Royale, Zero Build, and ranked matchmaking. Custom Creative maps, private islands, and Team Rumble respawn modes do not utilize the 1 in 137,500 loot drop table.",
+    },
+    {
+      question: "Is there bad luck protection or a guaranteed pity timer in Fortnite?",
+      answer: "No. Community tracking confirms that every container open is an independent Bernoulli event. There is no cumulative pity counter. Searching 137,500 chests gives roughly a 63.2% mathematical chance, never a 100% guarantee.",
+    },
+    {
+      question: "Can teammates share or ping a Pirate Token once it drops?",
+      answer: "Yes. The token spawns as physical in-game loot that can be marked with danger/item pings. Any teammate can pick it up and carry it to access the hidden pirate vendor during that match.",
+    },
+    {
+      question: `Does purchasing the ${SEASON_CONFIG.chapter} Battle Pass boost your drop probability?`,
+      answer: "No. The baseline 1 in 137,500 drop rate is identical across all accounts. The only way the community has observed to increase your drop odds is logging in during the scheduled weekend Treasure Hours events.",
+    },
+    {
+      question: "What is the fastest looting route to maximize Pirate Token odds?",
+      answer: "Land at high-density coastal POIs (like Plunder Port or Busy Bay) where dense building clusters put many wooden chests within a short rotation. Use our companion counter to record your tally as you loot before rotating along coastline nodes.",
+    },
+  ];
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Does opening chests in Creative mode or Team Rumble count toward token odds?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "No. Pirate Tokens strictly drop in core Battle Royale, Zero Build, and ranked matchmaking. Custom Creative maps, private islands, and Team Rumble respawn modes do not utilize the 1 in 137,500 loot drop table.",
-        },
+    mainEntity: oddsFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
       },
-      {
-        "@type": "Question",
-        name: "Is there bad luck protection or a guaranteed pity timer in Fortnite?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "No. Community tracking confirms that every container open is an independent Bernoulli event. There is no cumulative pity counter. Searching 137,500 chests gives roughly a 63.2% mathematical chance, never a 100% guarantee.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can teammates share or ping a Pirate Token once it drops?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. The token spawns as physical in-game loot that can be marked with danger/item pings. Any teammate can pick it up and carry it to access the hidden pirate vendor during that match.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: `Does purchasing the ${SEASON_CONFIG.chapter} Battle Pass boost your drop probability?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "No. The baseline 1 in 137,500 drop rate is identical across all accounts. The only way the community has observed to increase your drop odds is logging in during the scheduled weekend Treasure Hours events.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the fastest looting route to maximize Pirate Token odds?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Land at high-density coastal POIs (like Plunder Port or Busy Bay) where dense building clusters put many wooden chests within a short rotation. Use our companion counter to record your tally as you loot before rotating along coastline nodes.",
-        },
-      },
-    ],
+    })),
   };
 
   return (
@@ -313,7 +302,7 @@ export default function PirateTokenOddsPage() {
             <h3 className="font-bold text-white">Expiration Without Carry-Over</h3>
             <p className="text-[#9a9a9a] leading-relaxed text-[11px]">
               {isEnded
-                ? `Any unspent Pirate Tokens expired permanently when the season ended on ${SEASON_CONFIG.endDateCompactShort}. Tokens do not roll over into your inventory for future seasons, nor will they convert into V-Bucks or Battle Pass stars. If you secured a token during a match, it had to be used at the secret shop in that same match rather than kept for later.`
+                ? `Any unspent Pirate Tokens expired permanently when the season ended on ${SEASON_CONFIG.endDateCompactShort}. Tokens did not roll over into your inventory for future seasons, nor did they convert into V-Bucks or Battle Pass stars. If you secured a token during a match, it had to be used at the secret shop in that same match rather than kept for later.`
                 : `Any unspent Pirate Tokens will expire permanently when the season ends on ${SEASON_CONFIG.endDateCompactShort}. Tokens do not roll over into your inventory for future seasons, nor will they convert into V-Bucks or Battle Pass stars. If you secure a token during a match, ensure you utilize it immediately at the secret shop rather than postponing your redemption.`}
             </p>
           </div>
@@ -337,40 +326,14 @@ export default function PirateTokenOddsPage() {
         </div>
 
         <div className="space-y-3 text-xs">
-          <div className="p-4 rounded-xl bg-[#1d1d1d] border border-[#2e2e2e] space-y-1">
-            <h3 className="font-bold text-white">Does opening chests in Creative mode or Team Rumble count toward token odds?</h3>
-            <p className="text-[#9a9a9a] leading-relaxed text-[11px]">
-              No. Pirate Tokens strictly drop in core Battle Royale, Zero Build, and ranked matchmaking. Custom Creative maps, private islands, and Team Rumble respawn modes do not utilize the 1 in 137,500 loot drop table.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-[#1d1d1d] border border-[#2e2e2e] space-y-1">
-            <h3 className="font-bold text-white">Is there bad luck protection or a guaranteed pity timer in Fortnite?</h3>
-            <p className="text-[#9a9a9a] leading-relaxed text-[11px]">
-              No. Community tracking confirms that every container open is an independent Bernoulli event. There is no cumulative pity counter. Searching 137,500 chests gives roughly a 63.2% mathematical chance, never a 100% guarantee.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-[#1d1d1d] border border-[#2e2e2e] space-y-1">
-            <h3 className="font-bold text-white">Can teammates share or ping a Pirate Token once it drops?</h3>
-            <p className="text-[#9a9a9a] leading-relaxed text-[11px]">
-              Yes. The token spawns as physical in-game loot that can be marked with danger/item pings. Any teammate can pick it up and carry it to access the hidden pirate vendor during that match.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-[#1d1d1d] border border-[#2e2e2e] space-y-1">
-            <h3 className="font-bold text-white">Does purchasing the {SEASON_CONFIG.chapter} Battle Pass boost your drop probability?</h3>
-            <p className="text-[#9a9a9a] leading-relaxed text-[11px]">
-              No. The baseline 1 in 137,500 drop rate is identical across all accounts. The only way the community has observed to increase your drop odds is logging in during the scheduled weekend Treasure Hours events.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-[#1d1d1d] border border-[#2e2e2e] space-y-1">
-            <h3 className="font-bold text-white">What is the fastest looting route to maximize Pirate Token odds?</h3>
-            <p className="text-[#9a9a9a] leading-relaxed text-[11px]">
-              Land at high-density coastal POIs (like Plunder Port or Busy Bay) where dense building clusters put many wooden chests within a short rotation. Use our companion counter to record your tally as you loot before rotating along coastline nodes.
-            </p>
-          </div>
+          {oddsFaqs.map((faq) => (
+            <div key={faq.question} className="p-4 rounded-xl bg-[#1d1d1d] border border-[#2e2e2e] space-y-1">
+              <h3 className="font-bold text-white">{faq.question}</h3>
+              <p className="text-[#9a9a9a] leading-relaxed text-[11px]">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 

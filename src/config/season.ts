@@ -61,7 +61,7 @@ export const SEASON_CONFIG: SeasonConfig = {
   endMaintenanceDate: "December 4, 2026",
   nextChapter: "Fortnite Infinite Season 1",
   nextSeasonDate: "Dec 5, 2026",
-  lastUpdated: "Nov 30, 2026",
+  lastUpdated: "Dec 5, 2026",
   wave3ActiveBannerText: "Wave 3 active — 2x Treasure Hours",
   postWave3BannerText: "Wave 3 ended — Treasure Hours complete",
   postWave3BadgeText: "Concluded",
